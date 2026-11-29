@@ -114,7 +114,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Zero-download browser architecture with offline local rendering, tactile multi-track controls, and studio audio FX.",
     platform: "Web (Live) · iOS & Android Coming Soon",
-    liveUrl: "https://frameflowvideo.vercel.app",
+    liveUrl: "https://frameflowvideo.skyelabs.app",
     liveCtaLabel: "Launch FrameFlow",
     accentColor: "#00ABD3",
     logo: {
@@ -204,7 +204,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Website" },
       { label: "Status", value: "Live · Test Now" },
-      { label: "Live URL", value: "frameflowvideo.vercel.app" },
+      { label: "Live URL", value: "frameflowvideo.skyelabs.app" },
       { label: "Video & Image Import", value: "MP4 · MOV · WebM · GIF · PNG · JPG · WebP" },
       { label: "Audio Import", value: "MP3 · WAV · M4A" },
       { label: "Export Engine", value: "Local MP4 (H.264 + AAC) · YouTube Sync" },
@@ -232,7 +232,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Combine pre-writing World Builder story tools, customizable gradient mood lighting, and clean industry-standard screenplay and creator formats.",
     platform: "Web (Live Beta)",
-    liveUrl: "https://scriptsymphony.vercel.app",
+    liveUrl: "https://scriptsymphony.skyelabs.app",
     liveCtaLabel: "Enter Studio Beta",
     accentColor: "#A4E209",
     logo: {
@@ -332,7 +332,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Website" },
       { label: "Status", value: "Live Beta · Open for Testing" },
-      { label: "Live URL", value: "scriptsymphony.vercel.app" },
+      { label: "Live URL", value: "scriptsymphony.skyelabs.app" },
       { label: "Formats", value: "Screenwriting · Playwriting · Content · Custom" },
       { label: "Planning Suite", value: "World Builder · Beat Sheets · Mood Swatches" },
       { label: "Atmosphere", value: "Custom Gradient Wash · 4 Page Surfaces" },
@@ -358,7 +358,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Play your music from any source, map tiles and holds live, and share groove tracks to a public library.",
     platform: "Web (Live) · iOS & Android Coming Soon",
-    liveUrl: "https://madam-melody.vercel.app",
+    liveUrl: "https://madam-melody.skyelabs.app",
     liveCtaLabel: "Launch Madam Melody",
     accentColor: "#18C8FF",
     logo: {
@@ -461,7 +461,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Web App" },
       { label: "Status", value: "Live · Test Now" },
-      { label: "Live URL", value: "madam-melody.vercel.app" },
+      { label: "Live URL", value: "madam-melody.skyelabs.app" },
       { label: "Modes", value: "Songs · BPM Jam · Live Mic" },
       { label: "Controls", value: "Tap · Hold · Swipe" },
       { label: "Platforms", value: "Web (Live) · iOS & Android Coming Soon" },
@@ -630,7 +630,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Put private role envelopes, phones-down winking rounds, lock-in voting, and competitive points rankings right in your browser with no download needed.",
     platform: "Web (Live) · Downloadable App Coming Soon",
-    liveUrl: "https://winkblinkmafia.vercel.app",
+    liveUrl: "https://winkblinkmafia.skyelabs.app",
     liveCtaLabel: "Launch Wink Blink Bang Mafia",
     accentColor: "#26B8FF",
     logo: {
@@ -775,7 +775,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Web App" },
       { label: "Status", value: "Live · Play on Web Now" },
-      { label: "Live URL", value: "winkblinkmafia.vercel.app" },
+      { label: "Live URL", value: "winkblinkmafia.skyelabs.app" },
       { label: "Game Style", value: "In-Person Group · Mobile Role Assigner" },
       { label: "Core Loop", value: "Sealed Roles · Secret Winks · Group Vote" },
       { label: "Ranking", value: "Points & 7 Competitive Leagues" },
@@ -801,7 +801,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Combine structured note and harmony recognition levels for every skill stage with an everyday pitch tuner, metronome, and Free Play piano right in the browser.",
     platform: "Web (Live Beta) · iOS & Android Coming Soon",
-    liveUrl: "https://pitchify-music.vercel.app",
+    liveUrl: "https://pitchify-music.skyelabs.app",
     liveCtaLabel: "Launch Pitchify Beta",
     accentColor: "#A855F7",
     logo: {
@@ -912,7 +912,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Web App" },
       { label: "Status", value: "Live Beta · Open for Testing" },
-      { label: "Live URL", value: "pitchify-music.vercel.app" },
+      { label: "Live URL", value: "pitchify-music.skyelabs.app" },
       {
         label: "Skill Tiers",
         value: "Beginner · Apprentice · Virtuoso · Maestro · Harmonizer · Prodigy",
@@ -1085,7 +1085,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Break coffee fundamentals into short, animated, zero-pressure lessons and interactive drills you can replay anytime before your first week behind the bar.",
     platform: "Web (Live) · Mobile Coming Soon",
-    liveUrl: "https://babybarista.vercel.app/",
+    liveUrl: "https://babybarista.skyelabs.app/",
     liveCtaLabel: "Launch BabyBarista",
     accentColor: "#F25C43",
     logo: {
@@ -1195,7 +1195,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Web App" },
       { label: "Status", value: "Live Beta · Open for Testing" },
-      { label: "Live URL", value: "babybarista.vercel.app" },
+      { label: "Live URL", value: "babybarista.skyelabs.app" },
       { label: "Price", value: "100% Free" },
       { label: "Curriculum", value: "60 Lessons · 12 Drinks · 14 Bar Tools" },
       { label: "Interactive Tools", value: "Animated Drink Lab · Hotspot Drills · Flashcards" },
