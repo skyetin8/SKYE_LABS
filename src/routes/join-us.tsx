@@ -62,10 +62,10 @@ function JoinPage() {
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <a
-              href="mailto:Skye.labs.us@gmail.com"
+              href="mailto:hello@skyelabs.app"
               className="group inline-flex min-h-[44px] items-center gap-3 border-b border-ink pb-2 text-xl font-bold transition-opacity hover:opacity-75"
             >
-              <span>Skye.labs.us@gmail.com</span>
+              <span>hello@skyelabs.app</span>
               <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
             </a>
             <Link
@@ -110,7 +110,7 @@ function JoinPage() {
             </div>
             <div className="flex flex-wrap items-center gap-4 md:col-span-5 md:justify-end">
               <a
-                href="mailto:Skye.labs.us@gmail.com?subject=Supporting%20SKYE_LABS%20Phase%20One"
+                href="mailto:hello@skyelabs.app?subject=Supporting%20SKYE_LABS%20Phase%20One"
                 className="group inline-flex min-h-[44px] items-center gap-3 border border-ink px-6 py-3 label-mono text-foreground transition-colors duration-200 hover:bg-primary hover:text-primary-foreground"
               >
                 <span>Inquire About Backing</span>

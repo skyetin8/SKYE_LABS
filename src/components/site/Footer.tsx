@@ -28,7 +28,15 @@ export function Footer() {
             Join Us
           </Link>
         </nav>
-        <p className="label-mono text-muted-foreground">New York City · Est. 2026</p>
+        <div className="flex flex-col gap-1 md:items-end">
+          <a
+            href="mailto:hello@skyelabs.app"
+            className="label-mono text-foreground transition-opacity hover:opacity-70"
+          >
+            hello@skyelabs.app
+          </a>
+          <p className="label-mono text-muted-foreground">New York City · Est. 2026</p>
+        </div>
       </div>
     </footer>
   );

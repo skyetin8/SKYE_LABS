@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MessageSquareText } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Signup } from "@/components/site/Signup";
@@ -115,15 +115,32 @@ function ProductsPage() {
       <main className="flex-1">
         {/* ── Page Hero & Filter Bar ─────────────────────────────── */}
         <section className="mx-auto max-w-[1400px] px-6 pt-16 pb-12 md:px-10 md:pt-24 md:pb-16">
-          <p className="label-mono text-muted-foreground">Products / What We Make</p>
-          <h1 className="mt-5 max-w-4xl text-5xl leading-[0.94] font-bold tracking-[-0.03em] md:text-7xl">
-            APPS & WEB TOOLS
-          </h1>
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            SKYE_LABS builds focused software, websites, and future physical tools. Every product
-            has its own dedicated page with screenshots, details, and direct testing links where
-            live.
-          </p>
+          <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
+            <div>
+              <p className="label-mono text-muted-foreground">Products / What We Make</p>
+              <h1 className="mt-5 max-w-4xl text-5xl leading-[0.94] font-bold tracking-[-0.03em] md:text-7xl">
+                APPS & WEB TOOLS
+              </h1>
+              <p className="mt-8 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+                SKYE_LABS builds focused software, websites, and future physical tools. Every
+                product has its own dedicated page with screenshots, details, and direct testing
+                links where live.
+              </p>
+            </div>
+
+            <Link
+              to="/feedback"
+              aria-label="Leave product feedback"
+              className="group inline-flex shrink-0 items-center gap-4 self-start lg:self-end lg:pb-1"
+            >
+              <span className="label-mono text-muted-foreground transition-colors duration-200 group-hover:text-foreground">
+                Leave Feedback
+              </span>
+              <span className="studio-ease flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-ink bg-background text-foreground transition-all duration-200 group-hover:scale-105 group-hover:bg-primary group-hover:text-primary-foreground md:h-[72px] md:w-[72px]">
+                <MessageSquareText className="h-6 w-6" />
+              </span>
+            </Link>
+          </div>
 
           <div
             className="mt-12 flex flex-wrap items-center gap-2 border-t border-hairline pt-8"
