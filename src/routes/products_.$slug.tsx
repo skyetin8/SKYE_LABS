@@ -99,6 +99,25 @@ function ProductDetailPage() {
           className="dark relative overflow-hidden bg-background text-foreground"
           style={{ ["--hairline" as string]: "oklch(1 0 0 / 14%)" }}
         >
+          {product.heroAmbientVideo && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden md:h-[640px]"
+            >
+              <video
+                src={product.heroAmbientVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="auto"
+                className="h-full w-full object-cover opacity-55"
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-background" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
+            </div>
+          )}
+
           <div
             aria-hidden="true"
             className="studio-grain pointer-events-none absolute inset-0 z-0 opacity-30"
@@ -124,7 +143,7 @@ function ProductDetailPage() {
             />
           )}
 
-          <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-10 pb-16 md:px-10 md:pt-14 md:pb-24">
+          <div className="relative z-10 mx-auto max-w-[1400px] px-6 pt-12 pb-16 md:px-10 md:pt-16 md:pb-24">
             <Link
               to="/products"
               className="group inline-flex items-center gap-2 label-mono text-muted-foreground transition-colors hover:text-white"
@@ -133,7 +152,7 @@ function ProductDetailPage() {
               <span>Products / {product.category}</span>
             </Link>
 
-            <div className="mt-8 flex flex-col justify-between gap-8 border-b border-hairline pb-10 lg:flex-row lg:items-end">
+            <div className="mt-10 border-b border-hairline pb-12 md:mt-12 md:pb-16">
               <div className="max-w-3xl">
                 <div className="flex flex-wrap items-center gap-3 label-mono text-muted-foreground">
                   <span className="tabular-nums">{product.index}</span>
@@ -143,7 +162,7 @@ function ProductDetailPage() {
                   <span>{product.platform}</span>
                 </div>
 
-                <div className="mt-5 flex items-center gap-5 md:gap-6">
+                <div className="mt-6 flex items-center gap-5 md:gap-6">
                   {product.logo && (
                     <img
                       src={product.logo.src}
@@ -160,7 +179,7 @@ function ProductDetailPage() {
                 </div>
 
                 {product.liveUrl ? (
-                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                  <div className="mt-7 flex flex-wrap items-center gap-3">
                     <div
                       className={`inline-flex items-center gap-2.5 ${
                         product.status === "Live Beta"
@@ -198,7 +217,7 @@ function ProductDetailPage() {
                     )}
                   </div>
                 ) : (
-                  <div className="mt-4 inline-flex items-center gap-2.5 border border-white/20 px-3 py-1.5">
+                  <div className="mt-7 inline-flex items-center gap-2.5 border border-white/20 px-3 py-1.5">
                     <span className="h-2 w-2 border border-white/60" aria-hidden="true" />
                     <span className="label-mono text-white/80">
                       {product.status} · Not Live Yet
@@ -206,12 +225,12 @@ function ProductDetailPage() {
                   </div>
                 )}
 
-                <p className="mt-4 max-w-2xl text-lg leading-snug text-white/80 md:text-2xl">
+                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-white/85 md:text-2xl md:leading-snug">
                   {product.tagline}
                 </p>
               </div>
 
-              <div className="flex shrink-0 flex-wrap items-center gap-3">
+              <div className="mt-10 flex flex-wrap items-center gap-4 md:mt-12">
                 {product.liveUrl ? (
                   <a
                     href={product.liveUrl}

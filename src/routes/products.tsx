@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, MessageSquareText } from "lucide-react";
 import { Header } from "@/components/site/Header";
@@ -29,22 +29,143 @@ export const Route = createFileRoute("/products")({
 
 type FilterValue = "All" | ProductCategory;
 
+const MIN_HOVER_TILT = 5;
+const MAX_HOVER_TILT = 16;
+
 function CatalogIndexRow({ item }: { item: StudioProduct }) {
   const { ref, inViewColor } = useScrollColorReveal<HTMLElement>();
+  const planeRef = useRef<HTMLDivElement | null>(null);
+  const shadowRef = useRef<HTMLDivElement | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const animRef = useRef({
+    angle: 0,
+    vangle: 0,
+    targetAngle: 0,
+    lastTime: 0,
+  });
+
+  useEffect(() => {
+    return () => {
+      if (rafRef.current !== null) {
+        cancelAnimationFrame(rafRef.current);
+      }
+    };
+  }, []);
+
+  const startLoop = () => {
+    if (rafRef.current !== null) return;
+    animRef.current.lastTime = performance.now();
+
+    const tick = (now: number) => {
+      const state = animRef.current;
+      const dt = Math.min(0.05, Math.max(0.001, (now - state.lastTime) / 1000));
+      state.lastTime = now;
+
+      const omega = 16;
+      const zeta = 0.86;
+      const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
+      const h = dt / steps;
+
+      for (let i = 0; i < steps; i++) {
+        state.vangle +=
+          (omega * omega * (state.targetAngle - state.angle) - 2 * zeta * omega * state.vangle) * h;
+        state.angle += state.vangle * h;
+      }
+
+      const settled =
+        Math.abs(state.targetAngle - state.angle) < 0.01 && Math.abs(state.vangle) < 0.01;
+      if (settled) {
+        state.angle = state.targetAngle;
+        state.vangle = 0;
+      }
+
+      const angle = Math.max(0, state.angle);
+      const t = Math.min(1, angle / MAX_HOVER_TILT);
+
+      const plane = planeRef.current;
+      if (plane) {
+        if (angle < 0.01) {
+          plane.style.transform = "";
+        } else {
+          plane.style.transform = `perspective(900px) rotateX(${(-angle).toFixed(3)}deg)`;
+        }
+      }
+
+      const bottomShadow = shadowRef.current;
+      if (bottomShadow) {
+        if (t < 0.005) {
+          bottomShadow.style.opacity = "0";
+          bottomShadow.style.height = "0px";
+        } else {
+          bottomShadow.style.opacity = (t * 0.95).toFixed(3);
+          bottomShadow.style.height = `${(18 + t * 54).toFixed(1)}px`;
+        }
+      }
+
+      if (settled) {
+        rafRef.current = null;
+      } else {
+        rafRef.current = requestAnimationFrame(tick);
+      }
+    };
+
+    rafRef.current = requestAnimationFrame(tick);
+  };
+
+  const canTilt = () => {
+    if (typeof window === "undefined") return false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+    if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return false;
+    return true;
+  };
+
+  const handleMouseMove = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (!canTilt()) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    if (!rect.height) return;
+    const progress = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+    animRef.current.targetAngle = MIN_HOVER_TILT + progress * (MAX_HOVER_TILT - MIN_HOVER_TILT);
+    startLoop();
+  };
+
+  const handleMouseLeave = () => {
+    animRef.current.targetAngle = 0;
+    startLoop();
+  };
 
   return (
     <article ref={ref} className="border-t border-hairline">
       <Link
         to="/products/$slug"
         params={{ slug: item.slug }}
-        className="group block transition-colors duration-200 hover:bg-secondary/50"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        className="group relative block overflow-hidden bg-background transition-colors duration-200 hover:bg-secondary/50"
       >
-        <div className="mx-auto grid max-w-[1400px] items-center gap-6 px-6 py-12 md:grid-cols-12 md:px-10 md:py-14">
-          <p className="label-mono text-muted-foreground tabular-nums md:col-span-2">
-            {item.index}
-          </p>
+        <div
+          ref={planeRef}
+          className="mx-auto grid max-w-[1400px] origin-top items-center gap-6 px-6 py-11 will-change-transform md:grid-cols-12 md:px-10 md:py-14"
+        >
+          <div className="flex items-center gap-6 md:col-span-3 md:gap-8">
+            <p className="w-7 shrink-0 label-mono text-muted-foreground tabular-nums">
+              {item.index}
+            </p>
+            {item.logo && (
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center bg-primary p-3 md:h-20 md:w-20 md:p-3.5">
+                <img
+                  src={item.logo.src}
+                  alt={item.logo.alt}
+                  className={`studio-ease h-full w-full object-contain transition-all duration-500 ${
+                    inViewColor
+                      ? "grayscale-0 contrast-100"
+                      : "grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100"
+                  } ${item.logo.blendScreen ? "mix-blend-screen" : ""}`}
+                />
+              </div>
+            )}
+          </div>
 
-          <div className="md:col-span-6">
+          <div className="md:col-span-5">
             <div className="flex flex-wrap items-center gap-3 label-mono text-muted-foreground">
               <span>{item.category}</span>
               <span aria-hidden="true">·</span>
@@ -58,24 +179,9 @@ function CatalogIndexRow({ item }: { item: StudioProduct }) {
                 {item.status === "Live Beta" ? "Live Beta · Open Testing" : item.status}
               </span>
             </div>
-            <div className="mt-3 flex items-center gap-3">
-              {item.logo && (
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center bg-primary p-1.5">
-                  <img
-                    src={item.logo.src}
-                    alt={item.logo.alt}
-                    className={`studio-ease h-full w-full object-contain transition-all duration-300 ${
-                      inViewColor
-                        ? "grayscale-0 contrast-100"
-                        : "grayscale contrast-125 group-hover:grayscale-0 group-hover:contrast-100"
-                    } ${item.logo.blendScreen ? "mix-blend-screen" : ""}`}
-                  />
-                </div>
-              )}
-              <h3 className="text-3xl font-bold tracking-tight md:text-4xl">
-                {item.name.toUpperCase()}
-              </h3>
-            </div>
+            <h3 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">
+              {item.name.toUpperCase()}
+            </h3>
             <p className="mt-3 max-w-xl leading-relaxed text-muted-foreground">{item.tagline}</p>
           </div>
 
@@ -87,6 +193,12 @@ function CatalogIndexRow({ item }: { item: StudioProduct }) {
             </span>
           </div>
         </div>
+
+        <div
+          ref={shadowRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute right-0 bottom-0 left-0 bg-gradient-to-t from-black/14 via-black/5 to-transparent opacity-0"
+        />
       </Link>
     </article>
   );

@@ -11,7 +11,7 @@ interface SignupProps {
 
 export function Signup({
   kicker = "Stay up to date",
-  description = "You don’t want to miss what's coming down the pipeline. Be a part of the mission.",
+  description = "Be a part of the mission. Sign up for updates so you stay in the know.",
   buttonLabel = "Join",
   source = "newsletter",
   showEmblem = true,

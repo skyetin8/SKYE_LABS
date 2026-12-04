@@ -52,6 +52,8 @@ export interface StudioProduct {
   };
   /** Primary live workspace screenshot (shown large on the product detail portal) */
   heroScreenshot?: ProductScreenshot;
+  /** Optional silent looping ambient video behind the product launch header */
+  heroAmbientVideo?: string;
   /** Optional multi-screen hero triptych (e.g. side-by-side color themes) */
   heroScreenshots?: ProductScreenshot[];
   /** Additional workflow screenshots for the product detail page */
@@ -86,9 +88,9 @@ export interface StudioProduct {
  *   01 FrameFlow (Priority 1)
  *   02 ScriptSymphony (Priority 2)
  *   09 BabyBarista (Priority 3)
- *   03 Madam Melody (Priority 4)
+ *   06 Pitchify (Priority 4)
  *   04 Glide Departures (Priority 5)
- *   06 Pitchify (Priority 6)
+ *   03 Madam Melody (Priority 6)
  *
  * Catalog-Only (`featured: false`, live at /products & /products/<slug>):
  *   05 Wink Blink Bang Mafia
@@ -104,19 +106,21 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     status: "Live · Test Now",
     featured: true,
     homepagePriority: 1,
-    tagline: "Edit on the move with FrameFlow, your powerful precision in-browser video editor.",
+    tagline:
+      "Edit on the move with FrameFlow, your powerful precision in-browser film and audio studio.",
     summary:
-      "Multi-track video, GIF, music, and image editing right in your browser, online or offline, with instant local H.264 + AAC MP4 exports.",
+      "Multi-track video, GIF, image, and full studio audio editing right in your browser, online or offline, with color grading, loop recording, and instant local H.264 + AAC MP4 or WAV exports.",
     seoDescription:
-      "FrameFlow by SKYE_LABS is a zero-download in-browser video editor supporting MP4, MOV, WebM, native frame-by-frame GIF decoding, MP3/WAV/M4A audio, speed & stereo reverb FX, aspect ratio switching, offline local H.264 + AAC MP4 export, and direct YouTube sync.",
+      "FrameFlow by SKYE_LABS is a zero-download in-browser film and audio studio supporting multi-track video, MP4/MOV/WebM, native frame-by-frame GIF decoding, a built-in multi-track audio editor with loops, 5-band EQ, and WAV export, color grading studio, offline local H.264 + AAC MP4 export, and direct YouTube sync.",
     problem:
-      "Precision timeline editing shouldn’t require heavy desktop installs, pricey subscriptions, or an active Wi-Fi connection.",
+      "Precision video and audio editing shouldn’t require heavy desktop installs, complicated setup, or an active Wi-Fi connection.",
     approach:
-      "Zero-download browser architecture with offline local rendering, tactile multi-track controls, and studio audio FX.",
+      "Zero-download browser architecture combining multi-track video editing, a built-in audio studio, color grading, and offline local rendering.",
     platform: "Web (Live) · iOS & Android Coming Soon",
-    liveUrl: "https://frameflowvideo.skyelabs.app",
+    liveUrl: "https://frameflow.skyelabs.app/",
     liveCtaLabel: "Launch FrameFlow",
     accentColor: "#00ABD3",
+    heroAmbientVideo: "/assets/aistudio/17254613_1920_1080_24fps_bfa4892e.mp4",
     logo: {
       src: "/assets/aistudio/Frame_1_c371ce03.svg",
       alt: "FrameFlow brandmark",
@@ -131,6 +135,14 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     },
     screenshots: [
       {
+        src: "/assets/aistudio/image_5d0784fa.png",
+        alt: "FrameFlow built-in Audio Editor showing live spectrum visualizer, loop recorder, multi-track volume and pan mixer, crossfade timeline, 5-band EQ, and WAV export",
+        title: "Built-In Audio Editor & Loop Studio",
+        caption:
+          "Switch seamlessly into a multi-track audio workspace with loop recording, spectrum analysis, mixer controls, 5-band EQ, and WAV export.",
+        orientation: "landscape",
+      },
+      {
         src: "/assets/aistudio/Screenshot_2026-11-24_at_4.37.10_AM_2a33963c.png",
         alt: "FrameFlow Export MP4 Composition modal with local H.264 video and AAC audio rendering and direct YouTube upload",
         title: "Offline MP4 Render & YouTube Sync",
@@ -138,25 +150,20 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
         orientation: "landscape",
       },
       {
-        src: "/assets/aistudio/Screenshot_2026-11-24_at_4.33.51_AM_6e13e095.png",
-        alt: "FrameFlow main overview showcasing 16:9, 4:3, 1:1, and 9:16 canvas presets and offline H.264 + AAC engine",
-        title: "Instant Aspect Switching",
-        caption: "Reframe compositions cleanly across 16:9, 9:16, 4:3, 1:1, and custom ratios.",
+        src: "/assets/aistudio/Screenshot_2026-12-04_at_6.41.55_PM_31f5cb63.png",
+        alt: "FrameFlow Color Grading Studio with starter looks, lighting curve, exposure, matte fade, color wheels, Doodle Tool, and Brand Kit",
+        title: "Color Grading Studio, Doodle & Brand Kit",
+        caption:
+          "Dial starter looks, lighting curves, and three-way color wheels alongside frame doodles and reusable brand palettes.",
         orientation: "landscape",
       },
       {
-        src: "/assets/aistudio/Screenshot_2026-11-24_at_4.37.37_AM_862f74b9.png",
-        alt: "FrameFlow Audio inspector showing Slowed + Reverb, 0.25x to 4x speed presets, reverse playback, and stereo reverb room decay",
-        title: "Speed Curves & Stereo Reverb",
-        caption: "Dial 0.25x to 4x speed, Slowed + Reverb, reverse playback, and room decay.",
-        orientation: "portrait",
-      },
-      {
-        src: "/assets/aistudio/Screenshot_2026-11-24_at_4.36.32_AM_61245ecc.png",
-        alt: "FrameFlow Doodle Tool brush controls and Brand Kit palette and custom font tools",
-        title: "Doodle Canvas & Brand Kit",
-        caption: "Sketch directly on frames and lock in reusable color palettes and fonts.",
-        orientation: "portrait",
+        src: "/assets/aistudio/Screenshot_2026-12-04_at_6.34.03_PM_3d355997.png",
+        alt: "FrameFlow Film and Audio Studio launch screen with Launch Editor and Workspace Projects actions",
+        title: "Film & Audio Studio",
+        caption:
+          "Jump straight into the browser editor or pick up saved workspace projects from a clean, distraction-free launch screen.",
+        orientation: "landscape",
       },
     ],
     howItWorks: [
@@ -167,49 +174,53 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
       },
       {
         step: "02",
-        title: "Cut & Shape",
-        detail: "Drag, split, decode GIFs frame-by-frame, switch ratios, and tune audio FX.",
+        title: "Cut, Grade & Mix",
+        detail:
+          "Edit timelines, decode GIFs frame-by-frame, dial color grading curves, and mix tracks or record loops in the built-in Audio Editor.",
       },
       {
         step: "03",
         title: "Export Offline",
-        detail: "Render local H.264 + AAC MP4 without Wi-Fi, or upload straight to YouTube.",
+        detail:
+          "Render local H.264 + AAC MP4 or WAV audio without Wi-Fi, or upload straight to YouTube.",
       },
     ],
     capabilities: [
       {
-        title: "Zero-Download Multi-Track Editing",
+        title: "Multi-Track Video & GIF Editing",
         detail:
-          "Edit video, GIFs, music, and images across dedicated tracks directly in Chrome or Safari.",
+          "Edit video, animated GIFs frame-by-frame, overlays, text, and images across dedicated tracks right in Chrome or Safari.",
       },
       {
-        title: "Native Frame-by-Frame GIF Decoding",
-        detail: "Cut animated GIFs like real video clips with no external converters needed.",
+        title: "Built-In Audio Editor & Loop Studio",
+        detail:
+          "Mix multiple audio tracks with live spectrum analysis, loop recording, pan and volume controls, crossfades, 5-band EQ, and WAV export.",
+      },
+      {
+        title: "Color Grading Studio",
+        detail:
+          "Shape every shot with starter looks, interactive lighting curves, exposure, matte fade, and three-way color wheels.",
       },
       {
         title: "Offline Editing & H.264 + AAC Export",
-        detail: "Keep cutting and render crisp local MP4 files even with zero internet connection.",
+        detail:
+          "Keep cutting and render crisp local MP4 files even with zero internet connection, or sync renders directly to YouTube.",
       },
       {
-        title: "Speed FX, Reverse & Stereo Reverb",
+        title: "Doodle Canvas, Aspect Ratios & Brand Kit",
         detail:
-          "Apply 0.25x to 4x curves, Slowed + Reverb, Nightcore, Cinematic Half, and gain controls.",
-      },
-      {
-        title: "Aspect Ratios, Brand Kit & YouTube Sync",
-        detail:
-          "Switch 16:9 / 9:16 / 4:3 / 1:1 canvases, draw doodles, and push renders to YouTube.",
+          "Switch 16:9 / 9:16 / 4:3 / 1:1 canvases, sketch directly on frames, and save reusable color palettes and fonts.",
       },
     ],
     specs: [
       { label: "Category", value: "Website" },
       { label: "Status", value: "Live · Test Now" },
-      { label: "Live URL", value: "frameflowvideo.skyelabs.app" },
+      { label: "Live URL", value: "frameflow.skyelabs.app" },
+      { label: "Workspaces", value: "Multi-Track Video Editor · Built-In Audio Editor" },
       { label: "Video & Image Import", value: "MP4 · MOV · WebM · GIF · PNG · JPG · WebP" },
-      { label: "Audio Import", value: "MP3 · WAV · M4A" },
-      { label: "Export Engine", value: "Local MP4 (H.264 + AAC) · YouTube Sync" },
+      { label: "Audio & Color", value: "Loop Studio · 5-Band EQ · Color Grading Curves & Wheels" },
+      { label: "Export Engine", value: "Local MP4 (H.264 + AAC) · WAV · YouTube Sync" },
       { label: "Offline Mode", value: "Edit & Export Without Wi-Fi" },
-      { label: "Editions", value: "Free (24h local session) · Pro Suite" },
       { label: "Mobile", value: "iOS & Android Coming Soon" },
     ],
   },
@@ -347,7 +358,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     category: "Web App",
     status: "Live · Test Now",
     featured: true,
-    homepagePriority: 4,
+    homepagePriority: 6,
     tagline: "Record beats for your favorite songs in this live piano-tile game.",
     summary:
       "Play your own music, build and share groove tracks in a public library, score points, and perfect your craft.",
@@ -358,7 +369,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Play your music from any source, map tiles and holds live, and share groove tracks to a public library.",
     platform: "Web (Live) · iOS & Android Coming Soon",
-    liveUrl: "https://madam-melody.skyelabs.app",
+    liveUrl: "https://madammelody.skyelabs.app/",
     liveCtaLabel: "Launch Madam Melody",
     accentColor: "#18C8FF",
     logo: {
@@ -461,7 +472,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Web App" },
       { label: "Status", value: "Live · Test Now" },
-      { label: "Live URL", value: "madam-melody.skyelabs.app" },
+      { label: "Live URL", value: "madammelody.skyelabs.app" },
       { label: "Modes", value: "Songs · BPM Jam · Live Mic" },
       { label: "Controls", value: "Tap · Hold · Swipe" },
       { label: "Platforms", value: "Web (Live) · iOS & Android Coming Soon" },
@@ -789,15 +800,15 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     category: "Web App",
     status: "Live Beta",
     featured: true,
-    homepagePriority: 6,
+    homepagePriority: 4,
     tagline:
-      "Ear training game for note recognition practice. Welcomes those in all stages of their musical journey.",
+      "Ear training game for note recognition practice for all stages of your musical journey.",
     summary:
-      "Plenty of levels for beginners and pros to enjoy. Progress from Beginner and Apprentice through Virtuoso, Maestro, Harmonizer, and Prodigy, plus practice anytime with the built-in metronome, live pitch tuner, and Free Play piano.",
+      "Plenty of levels to enjoy as a beginner or as a pro. Progress from Apprentice to Virtuoso, Maestro, Harmonizer, and Prodigy, plus practice anytime with the built-in metronome, live pitch tuner, and free play piano.",
     seoDescription:
       "Pitchify by SKYE_LABS is an ear training web app in live beta for note and chord recognition practice. Designed for all stages of your musical journey with Beginner through Prodigy levels, a live mic pitch meter tuner, customizable metronome, and Free Play piano.",
     problem:
-      "Training your ear shouldn’t feel intimidating for beginners or overly simple for seasoned musicians.",
+      "Training your ear shouldn’t feel intimidating. Learn on the go with our free training game.",
     approach:
       "Combine structured note and harmony recognition levels for every skill stage with an everyday pitch tuner, metronome, and Free Play piano right in the browser.",
     platform: "Web (Live Beta) · iOS & Android Coming Soon",
