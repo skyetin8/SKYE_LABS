@@ -7,6 +7,7 @@ interface SignupProps {
   buttonLabel?: string;
   source?: string;
   showEmblem?: boolean;
+  theme?: "light" | "dark";
 }
 
 export function Signup({
@@ -15,6 +16,7 @@ export function Signup({
   buttonLabel = "Join",
   source = "newsletter",
   showEmblem = true,
+  theme = "light",
 }: SignupProps) {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
@@ -62,7 +64,7 @@ export function Signup({
                 edgeBend={0.27}
                 scale={0.73}
                 mouseTilt={0.6}
-                lightMode={true}
+                lightMode={theme !== "dark"}
               />
             </div>
             <div>

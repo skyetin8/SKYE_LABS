@@ -314,3 +314,79 @@
   will-change: transform, opacity;
 }
 
+@keyframes ambient-swirl-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) scale(1);
+  }
+}
+
+@keyframes ambient-swirl-a {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(12%, 10%, 0) scale(1.12) rotate(120deg);
+  }
+  66% {
+    transform: translate3d(-8%, 14%, 0) scale(0.95) rotate(240deg);
+  }
+}
+
+@keyframes ambient-swirl-b {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1.05) rotate(0deg);
+  }
+  33% {
+    transform: translate3d(-14%, -8%, 0) scale(0.94) rotate(-120deg);
+  }
+  66% {
+    transform: translate3d(10%, -12%, 0) scale(1.14) rotate(-240deg);
+  }
+}
+
+@keyframes ambient-swirl-c {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10%, 12%, 0) scale(1.16);
+  }
+}
+
+.ambient-swirl-spin {
+  animation: ambient-swirl-spin 34s linear infinite;
+  will-change: transform;
+}
+
+.ambient-swirl-a {
+  animation: ambient-swirl-a 24s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-swirl-b {
+  animation: ambient-swirl-b 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.ambient-swirl-c {
+  animation: ambient-swirl-c 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-swirl-spin,
+  .ambient-swirl-a,
+  .ambient-swirl-b,
+  .ambient-swirl-c {
+    animation: none;
+  }
+}

@@ -99,38 +99,61 @@ function ProblemPage() {
           ))}
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-28">
+        <section className="mx-auto max-w-[1160px] px-6 py-24 md:px-10 md:py-36">
           <p className="label-mono text-muted-foreground">Studio Note</p>
-          <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-5xl">
-            WHY SKYE_LABS EXISTS
-          </h2>
-          <div className="mt-8 max-w-3xl space-y-6 text-lg leading-relaxed text-muted-foreground">
-            <p className="text-foreground">
-              Founded in 2026 in New York City by lead designer Tianna Skye, SKYE_LABS is an
-              independent Black-owned invention studio built to turn everyday products into fuel for
-              self-sustaining community advancement.
-            </p>
-            <p>
-              We start where we can execute right now by shipping digital apps people can test
-              today, so that the value created can steadily support physical inventions, a dedicated
-              NYC space, and long-term neighborhood and church-connected initiatives.
-            </p>
-          </div>
-          <div className="mt-12 flex flex-wrap items-center gap-8">
-            <Link
-              to="/products"
-              className="group inline-flex min-h-[44px] items-center gap-3 bg-primary px-6 py-3 label-mono text-primary-foreground transition-opacity duration-200 hover:opacity-85"
-            >
-              <span>See What We Are Building</span>
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/join-us"
-              className="group inline-flex items-center gap-2 border-b border-ink pb-1 label-mono text-foreground"
-            >
-              <span>Join Us</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-            </Link>
+
+          <div className="relative mt-4 grid items-start gap-10 md:grid-cols-12 md:gap-0">
+            <div className="relative z-10 md:col-span-9 md:col-start-1 md:row-start-1">
+              <h2 className="text-3xl leading-[0.98] font-bold tracking-tight md:text-5xl">
+                WHY SKYE_LABS EXISTS
+              </h2>
+              <div className="mt-8 space-y-6 text-lg leading-relaxed text-muted-foreground">
+                <p className="max-w-[44rem] font-medium text-foreground">
+                  Founder Tianna Skye created SKYE_LABS in 2026 in New York City. It grew out of
+                  years of noticing everyday problems with little meaningful progress, from a
+                  culture that is chronically online yet disconnected from itself and one another to
+                  deeper structural realities like housing insecurity.
+                </p>
+                <p className="max-w-[36rem]">
+                  As an independent Black-owned invention studio, we build thoughtful, inviting
+                  products that enrich daily rhythms while working toward cities that are more
+                  beautiful and functional because the people who live and work in them are truly
+                  nourished.
+                </p>
+                <p className="max-w-[36rem]">
+                  We start where we can execute right now by shipping digital apps people can test
+                  today, so that the value created can steadily support physical inventions, a
+                  dedicated NYC space, and long-term neighborhood and church-connected initiatives.
+                </p>
+              </div>
+              <div className="mt-12 flex flex-wrap items-center gap-8">
+                <Link
+                  to="/founder"
+                  className="group inline-flex min-h-[44px] items-center gap-3 bg-primary px-6 py-3 label-mono text-primary-foreground transition-opacity duration-200 hover:opacity-85"
+                >
+                  <span>Meet the Founder</span>
+                  <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+                <Link
+                  to="/join-us"
+                  className="group inline-flex items-center gap-2 border-b border-ink pb-1 label-mono text-foreground"
+                >
+                  <span>Join Us</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="md:col-span-5 md:col-start-8 md:row-start-1">
+              <div className="mx-auto max-w-[420px] overflow-hidden md:mx-0 md:max-w-none">
+                <img
+                  src="/assets/aistudio/shashaank-srinivasan-x1qntdvbL6Y-unsplash_78ba311e.jpg"
+                  alt="Looking up toward classic and modern glass New York City skyscrapers"
+                  draggable={false}
+                  className="block aspect-square w-full object-cover object-right select-none"
+                />
+              </div>
+            </div>
           </div>
         </section>
       </main>

@@ -3,7 +3,8 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Signup } from "@/components/site/Signup";
-import { getProductBySlug, STUDIO_PRODUCTS } from "@/data/products";
+import { getProductBySlug, STUDIO_PRODUCTS, type ProductScreenshot } from "@/data/products";
+import { useScrollColorReveal } from "@/lib/use-in-view-color";
 
 export const Route = createFileRoute("/products_/$slug")({
   head: ({ params }) => {
@@ -56,6 +57,48 @@ export const Route = createFileRoute("/products_/$slug")({
   },
   component: ProductDetailPage,
 });
+
+function StaggeredScreenshotRow({ shot, index }: { shot: ProductScreenshot; index: number }) {
+  const { ref, inViewColor } = useScrollColorReveal<HTMLElement>();
+  const isReversed = index % 2 === 1;
+  const numberLabel = String(index + 1).padStart(2, "0");
+
+  return (
+    <figure ref={ref} className="group grid items-end gap-6 md:grid-cols-12 md:gap-10">
+      <div
+        className={`overflow-hidden select-none md:col-span-9 ${
+          isReversed ? "md:order-2" : "md:order-1"
+        }`}
+      >
+        <img
+          src={shot.src}
+          alt={shot.alt}
+          draggable={false}
+          className={`studio-ease block h-auto w-full transition-all duration-500 select-none group-hover:scale-[1.008] group-hover:grayscale-0 ${
+            inViewColor ? "grayscale-0" : "grayscale"
+          }`}
+        />
+      </div>
+      <figcaption
+        className={`flex flex-col pb-1 md:col-span-3 ${
+          isReversed ? "md:order-1 md:text-right" : "md:order-2"
+        }`}
+      >
+        <span className="label-mono text-muted-foreground tabular-nums">{numberLabel}</span>
+        {shot.title && (
+          <p className="mt-3 text-xl font-bold tracking-tight text-foreground md:text-2xl">
+            {shot.title}
+          </p>
+        )}
+        {shot.caption && (
+          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground md:text-base">
+            {shot.caption}
+          </p>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
 
 function ProductDetailPage() {
   const { slug } = Route.useParams();
@@ -115,6 +158,40 @@ function ProductDetailPage() {
               />
               <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-background" />
               <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
+            </div>
+          )}
+
+          {!product.heroAmbientVideo && product.heroAmbientGradient && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden md:h-[640px]"
+            >
+              <div
+                className="ambient-swirl-spin absolute top-1/2 left-[64%] h-[920px] w-[920px] rounded-full opacity-55 blur-[95px] md:h-[1180px] md:w-[1180px]"
+                style={{
+                  background: `conic-gradient(from 40deg, ${product.heroAmbientGradient[0]}, ${product.heroAmbientGradient[1]}, ${product.heroAmbientGradient[2]}, ${product.heroAmbientGradient[3]}, ${product.heroAmbientGradient[0]})`,
+                }}
+              />
+              <div
+                className="ambient-swirl-a absolute -top-24 right-[8%] h-[420px] w-[420px] rounded-full opacity-55 blur-[100px] md:h-[520px] md:w-[520px]"
+                style={{
+                  background: `radial-gradient(circle, ${product.heroAmbientGradient[0]} 0%, transparent 70%)`,
+                }}
+              />
+              <div
+                className="ambient-swirl-b absolute top-16 left-[28%] h-[380px] w-[380px] rounded-full opacity-50 blur-[105px] md:h-[480px] md:w-[480px]"
+                style={{
+                  background: `radial-gradient(circle, ${product.heroAmbientGradient[1]} 0%, transparent 70%)`,
+                }}
+              />
+              <div
+                className="ambient-swirl-c absolute -bottom-16 right-[24%] h-[360px] w-[360px] rounded-full opacity-50 blur-[105px] md:h-[460px] md:w-[460px]"
+                style={{
+                  background: `radial-gradient(circle, ${product.heroAmbientGradient[2]} 0%, transparent 70%)`,
+                }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-background" />
+              <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/30 to-transparent" />
             </div>
           )}
 
@@ -370,25 +447,29 @@ function ProductDetailPage() {
                     target="_blank"
                     rel="noreferrer"
                     draggable={false}
-                    className="group relative block bg-black select-none focus:outline-none"
+                    className={`group relative block select-none focus:outline-none ${
+                      product.heroScreenshot.orientation === "portrait" ? "bg-black" : ""
+                    }`}
                   >
                     <div
-                      className={`relative w-full overflow-hidden bg-black ${
+                      className={`relative w-full overflow-hidden ${
                         product.heroScreenshot.orientation === "portrait"
-                          ? "flex h-[520px] items-center justify-center py-4 md:h-[600px]"
+                          ? "flex h-[520px] items-center justify-center bg-black py-4 md:h-[600px]"
                           : product.heroScreenshot.aspectRatio === "4/3"
-                            ? "mx-auto aspect-[4/3] max-w-[1040px]"
-                            : "aspect-[16/9]"
+                            ? "mx-auto aspect-[4/3] max-w-[1040px] bg-black"
+                            : ""
                       }`}
                     >
                       <img
                         src={product.heroScreenshot.src}
                         alt={product.heroScreenshot.alt}
                         draggable={false}
-                        className={`studio-ease object-contain select-none transition-transform duration-500 group-hover:scale-[1.01] ${
+                        className={`studio-ease select-none transition-transform duration-500 group-hover:scale-[1.01] ${
                           product.heroScreenshot.orientation === "portrait"
-                            ? "h-full w-auto max-w-full"
-                            : "h-full w-full"
+                            ? "h-full w-auto max-w-full object-contain"
+                            : product.heroScreenshot.aspectRatio === "4/3"
+                              ? "h-full w-full object-contain"
+                              : "block h-auto w-full"
                         }`}
                       />
                       <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/85 via-black/30 to-transparent px-5 pt-16 pb-5 md:px-8">
@@ -403,9 +484,9 @@ function ProductDetailPage() {
                   </a>
                 ) : (
                   <div
-                    className={`bg-black select-none ${
+                    className={`select-none ${
                       product.heroScreenshot.orientation === "portrait"
-                        ? "flex h-[520px] items-center justify-center py-4 md:h-[600px]"
+                        ? "flex h-[520px] items-center justify-center bg-black py-4 md:h-[600px]"
                         : ""
                     }`}
                   >
@@ -413,12 +494,12 @@ function ProductDetailPage() {
                       src={product.heroScreenshot.src}
                       alt={product.heroScreenshot.alt}
                       draggable={false}
-                      className={`object-contain select-none ${
+                      className={`select-none ${
                         product.heroScreenshot.orientation === "portrait"
-                          ? "h-full w-auto max-w-full"
+                          ? "h-full w-auto max-w-full object-contain"
                           : product.heroScreenshot.aspectRatio === "4/3"
-                            ? "mx-auto aspect-[4/3] w-full max-w-[1040px]"
-                            : "aspect-[16/9] w-full"
+                            ? "mx-auto aspect-[4/3] w-full max-w-[1040px] bg-black object-contain"
+                            : "block h-auto w-full"
                       }`}
                     />
                   </div>
@@ -507,73 +588,84 @@ function ProductDetailPage() {
                 <p className="label-mono text-muted-foreground">Hover frames to inspect color UI</p>
               </div>
 
-              <div
-                className={`mt-10 grid gap-8 md:gap-10 ${
-                  product.screenshots.every((s) => s.orientation === "portrait") &&
-                  product.screenshots.length >= 4
-                    ? "sm:grid-cols-2 lg:grid-cols-4"
-                    : product.screenshots.every((s) => s.orientation === "portrait") &&
-                        product.screenshots.length === 3
-                      ? "sm:grid-cols-2 lg:grid-cols-3"
-                      : "md:grid-cols-2"
-                }`}
-              >
-                {product.screenshots.map((shot) => {
-                  const isPortrait = shot.orientation === "portrait";
-                  return (
-                    <figure key={shot.src} className="flex flex-col">
-                      <div
-                        className={`overflow-hidden bg-black select-none ${
-                          isPortrait
-                            ? "flex h-[460px] items-center justify-center p-4"
-                            : shot.aspectRatio === "4/3"
-                              ? "aspect-[4/3]"
-                              : "aspect-[16/9]"
-                        }`}
-                      >
-                        {shot.cropToPortrait ? (
-                          <div className="aspect-[5/8] h-full max-w-full overflow-hidden">
+              {product.galleryLayout === "staggered" ? (
+                <div className="mt-12 space-y-16 md:mt-16 md:space-y-28">
+                  {product.screenshots.map((shot, idx) => (
+                    <StaggeredScreenshotRow key={shot.src} shot={shot} index={idx} />
+                  ))}
+                </div>
+              ) : (
+                <div
+                  className={`mt-10 grid gap-8 md:gap-10 ${
+                    product.screenshots.every((s) => s.orientation === "portrait") &&
+                    product.screenshots.length >= 4
+                      ? "sm:grid-cols-2 lg:grid-cols-4"
+                      : product.screenshots.every((s) => s.orientation === "portrait") &&
+                          product.screenshots.length === 3
+                        ? "sm:grid-cols-2 lg:grid-cols-3"
+                        : "md:grid-cols-2"
+                  }`}
+                >
+                  {product.screenshots.map((shot) => {
+                    const isPortrait = shot.orientation === "portrait";
+                    const isFourThree = shot.aspectRatio === "4/3";
+                    return (
+                      <figure key={shot.src} className="flex flex-col">
+                        <div
+                          className={`overflow-hidden select-none ${
+                            isPortrait
+                              ? "flex h-[460px] items-center justify-center bg-black p-4"
+                              : isFourThree
+                                ? "aspect-[4/3] bg-black"
+                                : ""
+                          }`}
+                        >
+                          {shot.cropToPortrait ? (
+                            <div className="aspect-[5/8] h-full max-w-full overflow-hidden">
+                              <img
+                                src={shot.src}
+                                alt={shot.alt}
+                                draggable={false}
+                                style={
+                                  shot.objectPosition
+                                    ? { objectPosition: shot.objectPosition }
+                                    : undefined
+                                }
+                                className="studio-ease h-full w-full object-cover grayscale select-none transition-all duration-300 hover:grayscale-0"
+                              />
+                            </div>
+                          ) : (
                             <img
                               src={shot.src}
                               alt={shot.alt}
                               draggable={false}
-                              style={
-                                shot.objectPosition
-                                  ? { objectPosition: shot.objectPosition }
-                                  : undefined
-                              }
-                              className="studio-ease h-full w-full object-cover grayscale select-none transition-all duration-300 hover:grayscale-0"
+                              className={`studio-ease grayscale select-none transition-all duration-300 hover:grayscale-0 ${
+                                isPortrait
+                                  ? "h-full w-auto max-w-full object-contain"
+                                  : isFourThree
+                                    ? "h-full w-full object-contain hover:scale-[1.01]"
+                                    : "block h-auto w-full hover:scale-[1.01]"
+                              }`}
                             />
-                          </div>
-                        ) : (
-                          <img
-                            src={shot.src}
-                            alt={shot.alt}
-                            draggable={false}
-                            className={`studio-ease grayscale select-none transition-all duration-300 hover:grayscale-0 ${
-                              isPortrait
-                                ? "h-full w-auto max-w-full object-contain"
-                                : "h-full w-full object-contain hover:scale-[1.01]"
-                            }`}
-                          />
-                        )}
-                      </div>
-                      <figcaption className="mt-4">
-                        {shot.title && (
-                          <p className="text-base font-bold tracking-tight text-foreground">
-                            {shot.title}
-                          </p>
-                        )}
-                        {shot.caption && (
-                          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                            {shot.caption}
-                          </p>
-                        )}
-                      </figcaption>
-                    </figure>
-                  );
-                })}
-              </div>
+                          )}
+                        </div>
+                        <figcaption className="mt-4">
+                          {shot.title && (
+                            <p className="text-base font-bold tracking-tight text-foreground">
+                              {shot.title}
+                            </p>
+                          )}
+                          {shot.caption && (
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                              {shot.caption}
+                            </p>
+                          )}
+                        </figcaption>
+                      </figure>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </section>
         )}

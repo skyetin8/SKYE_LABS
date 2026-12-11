@@ -24,6 +24,9 @@ export function Footer() {
           >
             Products
           </Link>
+          <Link to="/founder" className="whitespace-nowrap transition-colors hover:text-foreground">
+            Founder
+          </Link>
           <Link to="/join-us" className="whitespace-nowrap transition-colors hover:text-foreground">
             Join Us
           </Link>

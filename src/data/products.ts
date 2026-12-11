@@ -1,6 +1,7 @@
 export type ProductCategory = "Web App" | "Website" | "Physical Invention";
 
-export type ProductStatus = "Live · Test Now" | "Live Beta" | "In Development" | "Coming Soon";
+export type ProductStatus =
+  "Live Now" | "Live · Test Now" | "Live Beta" | "In Development" | "Coming Soon";
 
 export interface ProductScreenshot {
   src: string;
@@ -54,10 +55,14 @@ export interface StudioProduct {
   heroScreenshot?: ProductScreenshot;
   /** Optional silent looping ambient video behind the product launch header */
   heroAmbientVideo?: string;
+  /** Optional swirling ambient gradient palette behind the product launch header */
+  heroAmbientGradient?: [string, string, string, string];
   /** Optional multi-screen hero triptych (e.g. side-by-side color themes) */
   heroScreenshots?: ProductScreenshot[];
   /** Additional workflow screenshots for the product detail page */
   screenshots?: ProductScreenshot[];
+  /** Optional layout style for the workflow screenshots section */
+  galleryLayout?: "grid" | "staggered";
   /** Optional heading override for the screenshots gallery section */
   previewSectionLabel?: string;
   /** Optional decorative custom brand artwork (SVGs/illustrations) for the product page */
@@ -87,12 +92,13 @@ export interface StudioProduct {
  * Featured on Homepage (`featured: true`, ordered by `homepagePriority`):
  *   01 FrameFlow (Priority 1)
  *   02 ScriptSymphony (Priority 2)
- *   09 BabyBarista (Priority 3)
+ *   10 Ebenezer (Priority 3)
  *   06 Pitchify (Priority 4)
  *   04 Glide Departures (Priority 5)
- *   03 Madam Melody (Priority 6)
+ *   09 BabyBarista (Priority 6)
  *
  * Catalog-Only (`featured: false`, live at /products & /products/<slug>):
+ *   03 Madam Melody
  *   05 Wink Blink Bang Mafia
  *   07 BurnOut Tracking
  *   08 Lazy Llama Health
@@ -356,21 +362,20 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     index: "03",
     name: "Madam Melody",
     category: "Web App",
-    status: "Live · Test Now",
-    featured: true,
-    homepagePriority: 6,
+    status: "Live Beta",
+    featured: false,
     tagline: "Record beats for your favorite songs in this live piano-tile game.",
     summary:
       "Play your own music, build and share groove tracks in a public library, score points, and perfect your craft.",
     seoDescription:
-      "Madam Melody by SKYE_LABS: record beats for your favorite songs in a live browser piano-tile rhythm game. Play your own music via Songs, BPM Jam, or Live Mic, layer groove tracks for a public library, score streaks, and get ready for iOS and Android.",
+      "Madam Melody by SKYE_LABS: record beats for your favorite songs in an open beta browser piano-tile rhythm game. Play your own music via Songs, BPM Jam, or Live Mic, layer groove tracks for a public library, score streaks, and get ready for iOS and Android.",
     problem:
       "Play along to the songs you actually listen to, instead of locked, pre-packaged rhythm tracklists.",
     approach:
       "Play your music from any source, map tiles and holds live, and share groove tracks to a public library.",
-    platform: "Web (Live) · iOS & Android Coming Soon",
+    platform: "Web (Live Beta) · iOS & Android Coming Soon",
     liveUrl: "https://madammelody.skyelabs.app/",
-    liveCtaLabel: "Launch Madam Melody",
+    liveCtaLabel: "Launch Madam Melody Beta",
     accentColor: "#18C8FF",
     logo: {
       src: "/assets/aistudio/Madam-Melody_Logo_e2f0057d.png",
@@ -471,11 +476,11 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     ],
     specs: [
       { label: "Category", value: "Web App" },
-      { label: "Status", value: "Live · Test Now" },
+      { label: "Status", value: "Live Beta · Open for Testing" },
       { label: "Live URL", value: "madammelody.skyelabs.app" },
       { label: "Modes", value: "Songs · BPM Jam · Live Mic" },
       { label: "Controls", value: "Tap · Hold · Swipe" },
-      { label: "Platforms", value: "Web (Live) · iOS & Android Coming Soon" },
+      { label: "Platforms", value: "Web (Live Beta) · iOS & Android Coming Soon" },
     ],
   },
   {
@@ -812,7 +817,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     approach:
       "Combine structured note and harmony recognition levels for every skill stage with an everyday pitch tuner, metronome, and Free Play piano right in the browser.",
     platform: "Web (Live Beta) · iOS & Android Coming Soon",
-    liveUrl: "https://pitchify-music.skyelabs.app",
+    liveUrl: "https://pitchifymusic.skyelabs.app/",
     liveCtaLabel: "Launch Pitchify Beta",
     accentColor: "#A855F7",
     logo: {
@@ -923,7 +928,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     specs: [
       { label: "Category", value: "Web App" },
       { label: "Status", value: "Live Beta · Open for Testing" },
-      { label: "Live URL", value: "pitchify-music.skyelabs.app" },
+      { label: "Live URL", value: "pitchifymusic.skyelabs.app" },
       {
         label: "Skill Tiers",
         value: "Beginner · Apprentice · Virtuoso · Maestro · Harmonizer · Prodigy",
@@ -1084,7 +1089,7 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
     category: "Web App",
     status: "Live Beta",
     featured: true,
-    homepagePriority: 3,
+    homepagePriority: 6,
     tagline:
       "A simple, totally free interactive learning course with animations to help beginner baristas feel confident behind the bar.",
     summary:
@@ -1215,6 +1220,125 @@ export const STUDIO_PRODUCTS: StudioProduct[] = [
         value: "Quizzes · Drink ID · Ingredients · Recipe Order · Tickets",
       },
       { label: "Platform", value: "Web (Live) · Mobile Coming Soon" },
+    ],
+  },
+  {
+    slug: "ebenezer",
+    index: "10",
+    name: "Ebenezer",
+    category: "Web App",
+    status: "Live Now",
+    featured: true,
+    homepagePriority: 3,
+    tagline:
+      "Your quiet space dedicated to slowing down and seeking God. Walk through the ebbs and flows of life with our daily verse journal.",
+    summary:
+      "Just as Samuel raised a stone in 1 Samuel 7:12 to mark God’s faithfulness, your daily Ebs become a living reminder of what the Lord has done along your journey. Pray with your close community, pause to breathe and meditate, and remember what He says on Eb.",
+    seoDescription:
+      "Ebenezer (Eb) by SKYE_LABS is a calm Christian daily verse journal and community prayer app. Preserve Scripture passages, answered prayers, and quiet moments with God, pray with your close circle, and step away to breathe and meditate.",
+    problem:
+      "The heart of Ebenezer is to remember. Whether you’re starting your morning, pausing in-between, or closing out your day, God is ready to meet with you.",
+    approach:
+      "Above all, Eb is meant to be a safe harbor for all of your thoughts and questions. Bring Him the good, the bad, and the tough things.",
+    platform: "Web (Live)",
+    liveUrl: "https://ebenezer.skyelabs.app/",
+    liveCtaLabel: "Launch Ebenezer",
+    accentColor: "#B85D32",
+    logo: {
+      src: "/assets/aistudio/Eb-Logo_b8447e0f.png",
+      alt: "Eb (Ebenezer) brandmark",
+    },
+    heroAmbientGradient: ["#E8B090", "#6B9F88", "#4D7098", "#9B5B78"],
+    galleryLayout: "staggered",
+    heroScreenshot: {
+      src: "/assets/aistudio/Screenshot_2026-12-11_at_3.15.36_AM_acb192a3.png",
+      alt: "Ebenezer home screen with daily Scripture passage from 1 Kings 19:11-13, Journal from this passage action, and Pray with your community shared Eb cards",
+      title: "Daily Verse & Community Home",
+      caption:
+        "Start your morning, pause in-between, or close out your day with a daily Scripture passage and shared Ebs from your close community.",
+      orientation: "landscape",
+    },
+    screenshots: [
+      {
+        src: "/assets/aistudio/Screenshot_2026-12-11_at_3.17.32_AM_c2b8adbc.png",
+        alt: "Ebenezer Make your Eb journal screen with Scripture lookup, Photos, Journal tabs, verse reference input, and reflection area",
+        title: "Make Your Eb",
+        caption:
+          "Preserve a passage that lingered, a podcast that stirred your heart, an answered prayer, or a quiet conversation with God.",
+        orientation: "landscape",
+      },
+      {
+        src: "/assets/aistudio/Screenshot_2026-12-11_at_3.16.05_AM_05af1bad.png",
+        alt: "Ebenezer Prayer circle screen showing Shared Ebs, Shared Prayers, Answered filters, and New request button",
+        title: "Pray With Your Community",
+        caption:
+          "A quiet circle to carry one another’s prayers, celebrate shared Ebs, and remember answered grace together.",
+        orientation: "landscape",
+      },
+      {
+        src: "/assets/aistudio/Screenshot_2026-12-11_at_3.16.47_AM_e815055a.png",
+        alt: "Ebenezer Rest here meditation screen displaying Isaiah 30:15 over a calm twilight wave gradient",
+        title: "Breathe & Meditate",
+        caption:
+          "Step away for a quiet moment of rest and Scripture meditation whenever you need stillness in any season.",
+        orientation: "landscape",
+      },
+    ],
+    howItWorks: [
+      {
+        step: "01",
+        title: "Meet With God",
+        detail:
+          "Open Ebenezer in the morning, in-between, or at night to slow down with a daily Scripture passage and reflect.",
+      },
+      {
+        step: "02",
+        title: "Record Your Daily Ebs",
+        detail:
+          "Look up verses, add photos, or journal freely about a prayer walk, an answered prayer, or what God is teaching you.",
+      },
+      {
+        step: "03",
+        title: "Remember Together",
+        detail:
+          "Share Ebs and prayer requests with your close community, celebrate answered grace, or step into a calm rest view to meditate.",
+      },
+    ],
+    capabilities: [
+      {
+        title: "Daily Verse Journal",
+        detail:
+          "Walk through the ebbs and flows of life by journaling directly from a daily passage or looking up Scripture references anytime.",
+      },
+      {
+        title: "Living Reminders of Faithfulness",
+        detail:
+          "Rooted in 1 Samuel 7:12 ('Till now the Lord has helped us'), every Eb marks what the Lord has done along your journey.",
+      },
+      {
+        title: "A Safe Harbor for Every Season",
+        detail:
+          "Save Scripture, photos, and honest reflections in one quiet space made for the good, the bad, and the tough things.",
+      },
+      {
+        title: "Close Community Prayer Circle",
+        detail:
+          "Carry one another’s prayers, share meaningful Ebs, and celebrate answered grace with people you trust.",
+      },
+      {
+        title: "Quiet Rest & Meditation View",
+        detail:
+          "Pause for a gentle moment to breathe and meditate on Scripture whenever the day feels heavy or loud.",
+      },
+    ],
+    specs: [
+      { label: "Category", value: "Web App" },
+      { label: "Status", value: "Live Now" },
+      { label: "Live URL", value: "ebenezer.skyelabs.app" },
+      { label: "Short Name", value: "Eb" },
+      { label: "Inspired By", value: "1 Samuel 7:12" },
+      { label: "Core Spaces", value: "Daily Verse · My Ebs · Prayer Circle · Rest" },
+      { label: "Platform", value: "Web (Live)" },
     ],
   },
 ];

@@ -20,7 +20,7 @@ export const Route = createFileRoute("/products")({
       {
         property: "og:description",
         content:
-          "Explore FrameFlow, ScriptSymphony, Madam Melody, Glide Departures, Wink Blink Bang Mafia, Pitchify, BurnOut Tracking, Lazy Llama Health, and BabyBarista.",
+          "Explore FrameFlow, ScriptSymphony, Madam Melody, Glide Departures, Wink Blink Bang Mafia, Pitchify, BurnOut Tracking, Lazy Llama Health, BabyBarista, and Ebenezer.",
       },
     ],
   }),
