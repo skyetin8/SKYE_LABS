@@ -30,7 +30,7 @@ const workPillars = [
     code: "01",
     title: "Joy Through the Process",
     detail:
-      "Drawing from her background in dramatic writing at NYU Tisch, Drama League directing, and public media networks, she is building ScriptSymphony and FrameFlow to redesign the feel of creative work with a lower barrier to entry.",
+      "Drawing from her training in dramatic writing at NYU Tisch, short films, off-Broadway directing, and public media networks, she is building ScriptSymphony and FrameFlow to redesign the feel of creative work with a lower barrier to entry.",
   },
   {
     code: "02",
@@ -115,8 +115,7 @@ function FounderPage() {
 
               <p className="mt-9 max-w-[26rem] text-lg leading-relaxed text-foreground/85 md:text-xl md:leading-relaxed">
                 Building thoughtful products that bring clarity and connection to everyday life.
-                Working to design cities that nourish the people who actually live and create in
-                them.
+                Working to design cities that nourish the people who live and create in them.
               </p>
 
               <dl className="mt-12 flex flex-wrap gap-x-9 gap-y-5">
@@ -184,48 +183,72 @@ function FounderPage() {
                 bringing storytelling and spatial thinking together in everything she builds.
               </p>
               <p>
-                Mentored by industry professionals from a young age, her early days were spent at
-                Disney Dreamers Academy through a partnership with Essence magazine and Steve
-                Harvey, along with work with Essence magazine. She has also directed through the
-                Drama League for Broadway productions at NYU Tisch and worked with public media
-                networks.
+                Mentored by industry professionals from a young age, she attended The Cinema School
+                in partnership with the Ghetto Film School and took part in Disney Dreamers Academy,
+                connecting early on with an inspiring network of people. She went on to create
+                numerous short works and films, train in and direct off-Broadway short plays, and
+                work with public media networks.
+              </p>
+              <p>
+                Through the Drama League, she was mentored under the late Nilan Johnson, whose
+                guidance left a lasting impression on her craft. Together, those years provoked a
+                spirit of creative resilience and a conviction that visions are never truly as
+                impossible as they may first impress.
               </p>
             </div>
           </div>
 
-          {/* Right side offset: WHY SKYE_LABS? */}
-          <div className="mt-16 md:mt-24 md:ml-auto md:max-w-2xl">
-            <h3 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
-              WHY SKYE_LABS?
-            </h3>
-            <div className="mt-7 space-y-7 text-lg leading-relaxed text-foreground/80 md:text-xl md:leading-relaxed">
-              <p>
-                Having spent countless hours inside script documents herself, Tianna is building
-                ScriptSymphony to redesign the feel of the writing process. It offers a low-pressure
-                doorway and a lower barrier to entry so new writers and creatives feel motivated to
-                write. She is also actively building Glide Departures to make flying more accessible
-                and understandable, helping frequent flyers and loved ones stay connected while in
-                the air.
-              </p>
-              <p>
-                Tianna deeply loves New York City and watching how people come alive inside
-                well-designed places. She endeavors to shape human-centered cities built around
-                connection first, pushing for thoughtful changes at the infrastructure and policy
-                level for the next generation rather than repeating the disconnected patterns of the
-                past century.
-              </p>
-              <p>
-                Alongside her digital work, she carries a dream for a physical space where people
-                can build and create. She especially wants to welcome creators from heavily
-                marginalized backgrounds who have lacked access to mentorship and resources, giving
-                them room to imagine and spark real change in their own communities.
-              </p>
+          {/* Right side offset: WHY SKYE_LABS? with silent looping NYC skyline video set lower behind */}
+          <div className="relative mt-20 md:mt-28">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none relative mx-auto mb-10 max-w-[580px] overflow-hidden md:absolute md:bottom-0 md:left-0 md:mb-0 md:w-[56%] md:max-w-[620px]"
+            >
+              <video
+                src="/assets/aistudio/nyc-skyline-loop.mp4?v=3"
+                autoPlay
+                loop
+                muted
+                playsInline
+                disablePictureInPicture
+                preload="auto"
+                className="block aspect-[16/9] w-full object-cover object-center opacity-[0.72] brightness-[1.16] contrast-[1.05] select-none"
+              />
+            </div>
+
+            <div className="relative z-10 md:ml-auto md:max-w-2xl md:pt-2 md:pb-12">
+              <h3 className="text-2xl font-bold tracking-tight text-foreground drop-shadow-[0_2px_16px_rgba(0,0,0,0.85)] md:text-3xl">
+                WHY SKYE_LABS?
+              </h3>
+              <div className="mt-7 space-y-7 text-lg leading-relaxed text-foreground/85 drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)] md:text-xl md:leading-relaxed">
+                <p>
+                  Having spent countless hours inside script documents herself, Tianna is building
+                  ScriptSymphony to redesign the feel of the writing process. It offers a
+                  low-pressure doorway and a lower barrier to entry so new writers and creatives
+                  feel motivated to write. She is also actively building Glide Departures to make
+                  flying more accessible and understandable, helping frequent flyers and loved ones
+                  stay connected while in the air.
+                </p>
+                <p>
+                  Tianna deeply loves New York City and watching how people come alive inside
+                  well-designed places. She endeavors to shape human-centered cities built around
+                  connection first, pushing for thoughtful changes at the infrastructure and policy
+                  level for the next generation rather than repeating the disconnected patterns of
+                  the past century.
+                </p>
+                <p>
+                  Alongside her digital work, she carries a dream for a physical space where people
+                  can build and create. She especially wants to welcome creators from heavily
+                  marginalized backgrounds who have lacked access to mentorship and resources,
+                  giving them room to imagine and spark real change in their own communities.
+                </p>
+              </div>
             </div>
           </div>
 
           <blockquote className="mt-20 max-w-2xl text-2xl leading-snug font-semibold tracking-tight text-foreground md:mt-28 md:text-3xl">
-            "Some of the most meaningful parts of creating are meant for yourself first, and every
-            piece of that process deserves to be enjoyed."
+            "Some of the most meaningful parts of creating are meant only for yourself at first.
+            Every piece of your process deserves to be enjoyed."
           </blockquote>
         </section>
 

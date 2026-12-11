@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 export function Footer() {
   return (
-    <footer className="border-t border-hairline">
+    <footer>
       <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-6 py-12 md:flex-row md:items-end md:justify-between md:px-10">
         <div>
           <p className="text-sm font-bold tracking-[0.16em]">SKYE_LABS</p>

@@ -1,12 +1,14 @@
 import { useEffect, useRef } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
 import { STUDIO_PRODUCTS } from "@/data/products";
 import { Signup } from "@/components/site/Signup";
 import { Footer } from "@/components/site/Footer";
 import { GridDistortion } from "@/components/site/GridDistortion";
+import { Heatwave } from "@/components/site/Heatwave";
 import { MetallicPaint } from "@/components/site/MetallicPaint";
 import { ProductTiltCard } from "@/components/site/ProductTiltCard";
+import { SplitText } from "@/components/site/SplitText";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -74,12 +76,12 @@ function Index() {
       // Phase 2: being smoothly covered by the rising Featured Products sheet (0 -> 1)
       const coverT = Math.min(1, Math.max(0, 1 - sheetRect.top / panelHeight));
 
-      const contentY = -enterT * 52 + coverT * 34;
+      const contentY = -enterT * 36 + coverT * 24;
       const contentScale = 1 - coverT * 0.025;
       const contentOpacity = 1 - coverT * 0.55;
 
-      const imageY = -enterT * 92 + coverT * 58;
-      const imageScale = 1.14 - coverT * 0.04;
+      const imageY = -enterT * 72 + coverT * 48;
+      const imageScale = 1.12 - coverT * 0.04;
       const imageOpacity = 1 - coverT * 0.35;
 
       content.style.transform = `translate3d(0, ${contentY.toFixed(2)}px, 0) scale(${contentScale.toFixed(4)})`;
@@ -215,56 +217,97 @@ function Index() {
         {/* ── Recessed Studio Statement Panel (parallax beneath Hero & Products) ── */}
         <section
           ref={statementPanelRef}
-          className="relative z-10 overflow-hidden bg-background md:sticky md:top-0"
+          className="relative z-10 flex min-h-[100svh] items-center overflow-hidden bg-[#0d0d0d] text-white md:sticky md:top-0"
         >
           <div
             ref={statementImageRef}
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 will-change-transform"
           >
-            <img
-              src="/assets/aistudio/plasmanica-generator-1nTvDzQpSHY-unsplash_161803a9.jpg"
-              alt=""
-              draggable={false}
-              className="h-full w-full object-cover object-center opacity-[0.15] grayscale select-none"
+            <Heatwave
+              colors={["#1f1f23", "#52525b", "#a1a1aa"]}
+              source="bottom"
+              spacing={2}
+              spread={1.95}
+              heat={1.2}
+              speed={-0.6}
+              mouseInteraction={true}
+              clickWave={false}
+              tilt={11}
+              stretch={0.96}
+              sharpness={1.3}
+              fill={0.24}
+              haze={1}
+              shimmer={0.6}
+              fade={0.34}
+              opacity={0.42}
+              mouseStrength={1.45}
             />
             <div
-              className="absolute inset-0"
+              className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "radial-gradient(ellipse 78% 72% at 50% 48%, transparent 0%, color-mix(in oklch, var(--color-background) 78%, transparent) 58%, var(--color-background) 92%)",
+                  "linear-gradient(to bottom, #0d0d0d 0%, rgba(13,13,13,0.58) 28%, rgba(13,13,13,0.44) 68%, #0d0d0d 100%)",
+              }}
+            />
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 72% 65% at 50% 54%, transparent 0%, rgba(13,13,13,0.45) 62%, #0d0d0d 95%)",
               }}
             />
           </div>
 
           <div
             ref={statementContentRef}
-            className="relative z-10 mx-auto max-w-[1400px] px-6 py-20 will-change-transform md:px-10 md:py-28 lg:py-32"
+            className="relative z-10 mx-auto w-full max-w-[1400px] px-6 py-10 will-change-transform md:px-10 md:py-12"
           >
-            <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+            <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
               <div
                 aria-label="SKYE_LABS brand emblem"
-                className="h-[208px] w-[222px] shrink-0 sm:h-[240px] sm:w-[256px] md:h-[276px] md:w-[294px]"
+                className="relative aspect-[764/716] h-[176px] shrink-0 sm:h-[196px] md:h-[216px]"
               >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-[21%] bg-white/88"
+                />
                 <MetallicPaint
-                  imageSrc="/assets/aistudio/skye_labs-2026logo_e3bd3a18.svg"
+                  imageSrc="/assets/aistudio/skye_labs-2026logo-g2.svg"
                   softness={0.37}
                   edgeBend={0.27}
-                  scale={0.82}
+                  scale={0.88}
+                  speed={0.28}
                   mouseTilt={0.65}
-                  lightMode={true}
+                  lightMode={false}
+                  className="relative z-10"
                 />
               </div>
 
-              <div className="-mt-3 flex flex-col items-center md:-mt-5">
-                <p className="label-mono text-muted-foreground">Invention Studio · New York City</p>
-                <p className="mt-5 text-2xl leading-[1.18] font-semibold tracking-[-0.025em] text-foreground sm:text-3xl md:text-4xl lg:text-[2.65rem]">
-                  Skye_Labs is a solutions-focused invention studio in New York City. We build
-                  self-sustaining systems that resolve real-life friction.
+              <div className="mt-5 flex flex-col items-center md:mt-6">
+                <p className="label-mono font-medium text-white/95">
+                  Invention Studio In New York City
                 </p>
-                <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">
-                  Explore our featured products below and discover our community-driven vision.
-                </p>
+                <SplitText
+                  tag="p"
+                  text="Skye_Labs is a solutions-focused invention studio in New York City. We build self-sustaining systems that resolve real-life friction."
+                  hoverEffect="lift"
+                  className="mt-5 max-w-3xl text-2xl leading-[1.22] font-semibold tracking-[-0.025em] text-white sm:text-3xl md:mt-6 md:text-4xl lg:text-[2.45rem]"
+                />
+                <a
+                  href="#featured-products"
+                  className="group mt-12 inline-flex flex-col items-center gap-4 text-white/75 transition-colors duration-200 hover:text-white md:mt-14"
+                >
+                  <span className="text-sm leading-relaxed sm:text-base md:whitespace-nowrap">
+                    Explore our featured products below and discover our community-driven vision.
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-white/30 text-white/85 transition-all duration-300 group-hover:translate-y-1 group-hover:border-white/65 group-hover:text-white"
+                  >
+                    <ArrowDown className="h-4 w-4" />
+                  </span>
+                </a>
               </div>
             </div>
           </div>
@@ -301,7 +344,7 @@ function Index() {
               return (
                 <div
                   key={product.slug}
-                  className="group/row grid items-stretch gap-10 border-b border-hairline py-14 md:grid-cols-12 md:gap-12 md:py-20"
+                  className="group/row grid items-stretch gap-10 py-16 md:grid-cols-12 md:gap-12 md:py-24"
                 >
                   <div
                     className={`flex flex-col justify-between md:col-span-6 ${
@@ -418,15 +461,15 @@ function Index() {
             )}
           </section>
 
-          {/* ── Studio Architecture: Now → Next → Long-Term ────────── */}
+          {/* ── Studio Architecture ────────────────────────────────── */}
           <section className="border-t border-hairline bg-secondary/45">
             <div className="mx-auto max-w-[1400px] px-6 py-20 md:px-10 md:py-24">
               <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
                 <div>
                   <p className="label-mono text-muted-foreground">Studio Architecture</p>
                   <h2 className="mt-4 max-w-2xl text-3xl leading-tight font-bold tracking-tight md:text-4xl">
-                    Digital apps and web tools today. Physical inventions and community initiatives
-                    next.
+                    Live browser tools built in New York City today, laying the foundation for what
+                    comes next.
                   </h2>
                 </div>
                 <Link
@@ -442,21 +485,21 @@ function Index() {
                 {[
                   {
                     step: "01",
-                    horizon: "Now · Software & Web",
-                    title: "Apps & Web Platforms",
-                    body: "Designing and shipping focused digital tools like FrameFlow, ScriptSymphony, BabyBarista, Pitchify, and Ebenezer, open for browser use and testing.",
+                    horizon: "Live Now · Creative Tools",
+                    title: "Creative & Craft Studios",
+                    body: "Browser-first tools already open to use and test: FrameFlow for offline-ready film and audio editing, ScriptSymphony for atmospheric scriptwriting and world-building, Pitchify for ear training, and Madam Melody for rhythm play.",
                   },
                   {
                     step: "02",
-                    horizon: "Next · Objects",
-                    title: "Physical Inventions",
-                    body: "Expanding into tactile, everyday physical objects engineered with honest materials and brought directly to customers.",
+                    horizon: "Live & In Progress · Daily Life",
+                    title: "Daily Rhythms & Connection",
+                    body: "Products built around real everyday moments: Ebenezer for daily Scripture journaling and prayer circles, BabyBarista for free espresso-bar training, and Wink Blink Bang Mafia for group play, with Glide Departures, BurnOut Tracking, and Lazy Llama Health in development.",
                   },
                   {
                     step: "03",
-                    horizon: "Long-Term · Community",
-                    title: "Community & Institutional Initiatives",
-                    body: "Channeling product growth into long-term community support, housing stability, and church-connected initiatives.",
+                    horizon: "Ahead · Future Vision",
+                    title: "Cities & Physical Spaces",
+                    body: "Our long-term work grows from what we ship today: human-centered urban initiatives, everyday physical inventions, and a future creative space offering mentorship and resources to marginalized builders.",
                   },
                 ].map((pillar) => (
                   <div key={pillar.step} className="border-t border-ink/25 pt-6">
